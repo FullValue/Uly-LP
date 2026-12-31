@@ -2,6 +2,7 @@
   "name": "uly-site",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@11.0.9",
   "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
