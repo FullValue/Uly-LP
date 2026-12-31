@@ -1,0 +1,33 @@
+---
+import type { Dict } from '../i18n';
+import { site } from '../config/site';
+import Logo from './Logo.astro';
+import Liquid from './Liquid.astro';
+const { t } = Astro.props as { t: Dict };
+const g = t.get, urls = [site.macUrl, site.windowsUrl], ic = ['apple', 'windows'], st = [site.appStoreUrl, site.playStoreUrl], si = ['apple', 'play'];
+---
+<section class="scene get under" id="telecharger" data-scene style="--b:1.1">
+  <div class="stage"><div class="fit in-get">
+    <div class="hd"><h2 class="dot">{g.title}</h2><p class="lead">{g.body}</p></div>
+    <ul class="os">
+      {g.cards.map(([n, d, b], i) => <li><Logo name={ic[i]} bare /><h3>{n}</h3><p>{d}</p>{urls[i] ? <Liquid label={b} href={urls[i]} /> : <span class="todo">{g.soon}</span>}</li>)}
+      <li><span class="duo"><Logo name="apple" /><Logo name="play" /></span><h3>{g.mobile[0]}</h3><p>{g.mobile[1]}</p><span class="sts">{g.stores.map((n, i) => st[i] ? <Liquid small label={n} href={st[i]} /> : <span class="todo">{n}, {t.todo.toLowerCase()}</span>)}</span></li>
+    </ul>
+    <p class="fine">{g.price} : {site.price || <span class="todo">{t.todo}</span>} {g.trial} : {site.trial || <span class="todo">{t.todo}</span>} <span class="fm">{g.formic}</span></p>
+  </div></div>
+</section>
+<style>
+  .get .stage{background:linear-gradient(180deg,#fff 6%,#eef6ff 42%,#cfe6ff)}
+  .in-get{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(16px,3.400svh,40px)}
+  .hd{text-align:center;display:grid;justify-items:center;gap:clamp(8px,1.600svh,16px)}
+  .hd h2{font-size:clamp(2.250rem,min(7vw,12svh),6.250rem);font-weight:400;letter-spacing:-.045em;line-height:1.02;color:var(--core)}
+  .os{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.600vw,22px);min-height:0}
+  .os>li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(6px,1.200svh,12px);border-radius:40px;padding:clamp(14px,3svh,36px) 24px;background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.5));box-shadow:inset 0 1px 1px #fff,0 0 0 .5px rgba(10,50,120,.14),0 50px 70px -50px rgba(10,60,160,.55);transition:transform .7s var(--out);translate:0 calc((1 - var(--e,1))*var(--y,60px))}
+  .os>li:nth-child(2){--y:130px}.os>li:nth-child(3){--y:210px}.os>li:hover{transform:translateY(-8px)}
+  .os :global(.logo){--s:clamp(54px,11.500svh,112px)}.duo{display:flex;gap:14px}.duo :global(.logo){--s:clamp(48px,9.500svh,92px)}
+  .os h3{font-size:clamp(1.500rem,min(2.700vw,4.600svh),2.500rem);letter-spacing:-.006em;margin-top:clamp(4px,1.200svh,14px)}
+  .os p{color:var(--soft);max-width:19em;font-size:1.0625rem;line-height:1.38;margin-bottom:clamp(4px,1.200svh,14px)}
+  .sts{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+  .fine{justify-self:center;max-width:none;text-align:center}.fine .todo{margin:0 10px 0 4px;padding:.1em .7em;font-size:.8125rem}
+  @media(max-width:900px){.os{grid-template-columns:minmax(0,1fr)}.os>li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:18px;justify-items:start;text-align:left;border-radius:28px;padding:16px 18px;translate:none}.os>li>:global(:first-child){grid-row:1/4;justify-self:center}.os>li>:global(*){grid-column:2}.os>li>:global(:first-child){grid-column:1}.os h3{margin:0}.os p{margin:0 0 4px;font-size:1rem}.sts{justify-content:flex-start}.os :global(.logo){--s:50px}.duo{flex-direction:column;gap:8px}.duo :global(.logo){--s:44px}.fm{display:block;margin-top:8px}}
+</style>

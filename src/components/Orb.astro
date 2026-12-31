@@ -1,0 +1,19 @@
+---
+// Uly en SVG, pour les petites tailles (agents, listes). La grande mascotte vivante est dans scripts/mascot.
+interface Props { size?: number; tone?: 'uly' | 'ice' | 'green' | 'amber' | 'red' | 'violet' | 'pink' | 'orange'; mood?: 'open' | 'happy' | 'look'; class?: string; delay?: number }
+const { size = 28, tone = 'uly', mood = 'open', class: cls = '', delay = 0 } = Astro.props;
+const eye = tone === 'ice' ? '#0f6cf0' : '#fff';
+---
+<svg class:list={['orb', cls]} width={size} height={size} viewBox="-104 -104 208 208" aria-hidden="true" style={`--b:${delay}s`}>
+  <circle r="100" fill={`url(#o-${tone})`} />
+  <path d="M9.5-78C11-84 24-84.500 35-81.500C57-76 79-54 83-33C84-25 78-23.500 73-29C60-46 40-60 20-68C11-71.500 8.500-74 9.500-78Z" fill="#fff" opacity=".62" />
+  <g class="orb-eyes" fill={eye} stroke={eye} stroke-linecap="round" stroke-linejoin="round">
+    {mood === 'happy' ? <path d="M-42 8Q-28-20-14 8M14 8Q28-20 42 8" fill="none" stroke-width="11" />
+      : <><rect x={mood === 'look' ? -30 : -39} y="-20" width="21" height="42" rx="10.5" stroke="none" /><rect x={mood === 'look' ? 27 : 18} y="-20" width="21" height="42" rx="10.5" stroke="none" /></>}
+  </g>
+</svg>
+<style is:global>
+  .orb{flex:none;overflow:visible}
+  .orb-eyes{transform-box:fill-box;transform-origin:center;animation:orb-blink 5.2s var(--b,0s) infinite}
+  @keyframes orb-blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+</style>

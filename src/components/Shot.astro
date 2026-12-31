@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import ui from '../assets/uly-interface.webp';
+import type { Dict } from '../i18n';
+const { t } = Astro.props as { t: Dict };
+---
+<section class="scene shot" data-scene>
+  <div class="stage">
+    <figure>
+      <div class="win3d">
+        <canvas class="shot-uly" data-uly="perch" role="img" aria-label={t.shot.uly}></canvas>
+        <Image src={ui} alt={t.shot.alt} widths={[640, 960, 1280, 1920]} sizes="(max-width: 1240px) 94vw, 1240px" quality={86} loading="eager" fetchpriority="low" />
+      </div>
+      <figcaption class="fine">{t.shot.cap}</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="scene tint problem" data-scene data-lit>
+  <div class="stage on-blue"><div class="fit mid">
+    <p class="big">{t.problem.a.split(' ').map((w) => <Fragment><span class="w">{w}</span>{' '}</Fragment>)}</p>
+    <p class="big">{t.problem.b.split(' ').map((w) => <Fragment><span class="w">{w}</span>{' '}</Fragment>)}</p>
+  </div></div>
+</section>
+<style>
+  .shot .stage{display:grid;place-items:center;padding-top:clamp(150px,25svh,232px);padding-bottom:14px;background:#fff;perspective:1600px}
+  figure{width:min(90vw,calc((100svh - clamp(210px,33svh,300px))*1.778));transform-style:preserve-3d}
+  .win3d{position:relative;transform-origin:50% 100%;transform:rotateX(calc((1 - var(--p,1))*38deg)) scale(calc(.74 + .26*var(--p,1)))}
+  .shot :global(img){width:100%;height:auto}
+  .shot-uly{position:absolute;z-index:2;right:6%;bottom:97.600%;width:32%;max-width:none;aspect-ratio:1.38}
+  figcaption{text-align:center;margin:12px auto 0;opacity:calc((var(--p,1) - .7)*4)}
+  .mid{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4svh,44px)}
+  .big{font-size:clamp(1.75rem,min(4.4vw,7.8svh),4.500rem);font-weight:600;letter-spacing:-.014em;line-height:1.1;max-width:20em;text-wrap:pretty}
+  .big .w{transition:opacity .45s}
+  :global(.js) .big .w{opacity:.26}:global(.js) .big .w:global(.on){opacity:1}
+  @media(max-width:900px){.shot .stage{padding-inline:12px;min-height:0;padding-top:130px;padding-bottom:50px}figure{width:100%}figcaption{opacity:1}}
+</style>

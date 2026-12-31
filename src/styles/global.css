@@ -1,0 +1,89 @@
+/* Titres en points : Geist Pixel Circle (OFL). Le reste : San Francisco sur les appareils Apple, Inter ailleurs. */
+@font-face{font-family:Pixel;src:url(/fonts/GeistPixel-Circle.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:light;
+  --uly:#168bff;          /* le bleu de la mascotte */
+  --core:#0f6cf0;         /* son cœur : boutons et liens, lisible sur blanc */
+  --deep:#0a47bd;
+  --rim:#7dcafb; --glint:#a9f6fb;
+  --ink:#1d1d1f; --soft:#66686f; --line:#dde6f2; --ice:#f3f8ff; --ice-2:#e4f0ff;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",sans-serif;
+  --dot:Pixel,ui-monospace,monospace;
+  /* couleurs des agents, reprises de la vidéo d'Uly */
+  --a-green:#1fbf83; --a-amber:#f4b41c; --a-red:#f4595c; --a-violet:#7c5cf6; --a-pink:#ec4fa2; --a-orange:#f58b2c;
+  --out:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,5vw,72px); --wide:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:0}
+body{background:#fff;color:var(--ink);font:400 17px/1.47 var(--sans);letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html.is-booting{overflow:hidden}
+img,canvas,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+::selection{background:rgba(22,139,255,.24)}
+:focus-visible{outline:2.5px solid var(--uly);outline-offset:4px;border-radius:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-80px;z-index:99;background:#fff;color:var(--core);padding:12px 18px;border-radius:12px;font-weight:600;transition:top .2s}
+.skip:focus{top:16px}
+.wrap{width:100%;max-width:calc(var(--wide) + var(--pad)*2);margin-inline:auto;padding-inline:var(--pad)}
+
+/* Titres */
+.dot{font-family:var(--dot);font-weight:400;font-synthesis:none;letter-spacing:-.045em;line-height:1.02}
+/* Échelle et approches relevées sur la typographie d'Apple : grands titres en 600, serrés mais jamais écrasés */
+h2{font-size:clamp(2.25rem,min(4.5vw,7.6svh),4.25rem);font-weight:600;letter-spacing:-.012em;line-height:1.06;text-wrap:balance}
+h3{font-size:clamp(1.3125rem,min(1.95vw,3.3svh),1.75rem);font-weight:600;letter-spacing:.004em;line-height:1.15;text-wrap:balance}
+.lead{color:var(--soft);font-size:clamp(1.0625rem,min(1.46vw,2.5svh),1.3125rem);line-height:1.38;letter-spacing:.008em;max-width:33em;text-wrap:pretty}
+.fine{color:var(--soft);font-size:.875rem;line-height:1.43;letter-spacing:-.016em;max-width:46em;text-wrap:pretty}
+
+/* Une idée par écran, en défilement normal. Aucune coupure : chaque section claire commence et finit en blanc,
+   et une section colorée (« tint ») naît du blanc puis y retourne par un long dégradé.
+   « under » : la section reste fixe et la suivante monte par-dessus en brume. Réservé au pied de page. */
+.scene{--b:1;position:relative;height:calc(var(--b)*100svh)}
+.scene.under{height:calc((var(--b) + 1)*100svh);margin-bottom:-100svh}
+.stage{position:sticky;top:0;height:100svh;overflow:clip visible;background:var(--bg,transparent)}
+.soft{--bg:linear-gradient(180deg,#fff,#f8fbff 14%,var(--ice) 36%,var(--ice) 64%,#f8fbff 86%,#fff)}
+.scene.tint{--g:clamp(300px,62svh,600px);height:auto;padding-block:var(--g);
+  background:linear-gradient(180deg,#fff 0,#f6fbff calc(var(--g)*.12),#e6f3ff calc(var(--g)*.26),#cbe6ff calc(var(--g)*.42),#a0d1ff calc(var(--g)*.58),#6db6ff calc(var(--g)*.73),#409bfd calc(var(--g)*.87),#2283f7 var(--g),#1271f0 calc(var(--g) + 9svh),#0d66e8 50%,#1271f0 calc(100% - var(--g) - 5svh),#2283f7 calc(100% - var(--g)),#409bfd calc(100% - var(--g)*.87),#6db6ff calc(100% - var(--g)*.73),#a0d1ff calc(100% - var(--g)*.58),#cbe6ff calc(100% - var(--g)*.42),#e6f3ff calc(100% - var(--g)*.26),#f6fbff calc(100% - var(--g)*.12),#fff 100%)}
+.tint>.stage{position:relative}
+.under+.scene>.stage{--m:calc((1 - var(--e,1))*75svh);-webkit-mask-image:linear-gradient(180deg,transparent,rgba(0,0,0,.12) calc(var(--m)*.25),rgba(0,0,0,.5) calc(var(--m)*.6),#000 var(--m));mask-image:linear-gradient(180deg,transparent,rgba(0,0,0,.12) calc(var(--m)*.25),rgba(0,0,0,.5) calc(var(--m)*.6),#000 var(--m))}
+.fit{height:100%;width:100%;max-width:calc(1320px + var(--pad)*2);margin-inline:auto;padding:clamp(80px,11.5svh,124px) var(--pad) clamp(22px,4.6svh,52px);transform:scale(calc(1 - .06*var(--c,0)));transform-origin:50% 40%}
+.on-blue{color:#fff}.on-blue .lead,.on-blue .fine{color:#eaf4ff}
+
+/* Verre liquide */
+.glass{position:relative;isolation:isolate;background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.40));-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -6px 14px -8px rgba(22,139,255,.28),inset 0 0 0 .5px rgba(255,255,255,.7),0 0 0 .5px rgba(10,71,189,.13),0 14px 34px -18px rgba(10,71,189,.38)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(170deg,#fff 0%,rgba(255,255,255,.3) 24%,rgba(125,202,251,.12) 45%,rgba(125,202,251,.35) 72%,rgba(169,246,251,.95) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+/* Bouton : du verre, un texte bleu, rien d'autre. Dans Chromium, data-refract courbe ce qui passe derrière (scripts/glass.ts) */
+.lq{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;border:0;border-radius:999px;color:#0a5be6;font-weight:600;font-size:1.125rem;letter-spacing:-.008em;white-space:nowrap;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,255,255,.58));-webkit-backdrop-filter:blur(8px) saturate(1.8);backdrop-filter:blur(8px) saturate(1.8);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -9px 16px -11px rgba(22,139,255,.42),0 0 0 .5px rgba(10,70,190,.16),0 14px 30px -14px rgba(10,70,190,.42);transition:transform .5s var(--out),box-shadow .5s var(--out)}
+.lq::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(165deg,#fff 0%,rgba(255,255,255,.35) 30%,rgba(125,202,251,.25) 60%,rgba(190,240,255,1) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.lq:hover{transform:scale(1.035);box-shadow:inset 0 1px 1px #fff,inset 0 -12px 20px -11px rgba(22,139,255,.6),0 0 0 .5px rgba(10,70,190,.2),0 20px 38px -16px rgba(10,70,190,.55)}
+.lq:active{transform:scale(.97)}
+.lq-quiet{color:#515154}
+.lq-s{height:48px;padding:0 26px;font-size:1.0313rem}
+
+/* Emplacements à compléter */
+.todo{display:inline-flex;align-items:center;gap:.5em;padding:.3em .8em;border-radius:999px;border:1.5px dashed var(--uly);color:var(--core);font-weight:550;font-size:.875rem;line-height:1.4;background:#fff}
+
+/* Apparitions, seulement quand le JavaScript tourne */
+.js .rise{opacity:0;transform:translateY(28px);transition:opacity .9s var(--out),transform 1.1s var(--out);transition-delay:var(--d,0s)}
+.js .rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .rise{opacity:1;transform:none}
+}
+/* petits écrans, écrans bas ou animations réduites : chaque scène fait un écran, sans superposition */
+@media(max-width:900px),(max-height:599px),(prefers-reduced-motion:reduce){
+  .scene,.scene.under{height:auto;margin-bottom:0}
+  .stage{position:relative;height:auto;min-height:100svh;-webkit-mask-image:none!important;mask-image:none!important}
+  .fit{height:auto;min-height:100svh;transform:none}
+}
+@media(max-width:720px){.dot{-webkit-text-stroke:.010em currentColor}}
+@media(max-width:900px){.fit{padding-top:84px;padding-bottom:28px}h2{font-size:clamp(1.875rem,8.2vw,2.75rem)}}

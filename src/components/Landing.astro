@@ -1,0 +1,39 @@
+---
+import { dict } from '../i18n';
+import Base from '../layouts/Base.astro';
+import Boot from './Boot.astro';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import Shot from './Shot.astro';
+import Demo from './Demo.astro';
+import Files from './Files.astro';
+import Models from './Models.astro';
+import Sources from './Sources.astro';
+import Life from './Life.astro';
+import Code from './Code.astro';
+import Examples from './Examples.astro';
+import Trust from './Trust.astro';
+import Get from './Get.astro';
+import End from './End.astro';
+const { lang } = Astro.props as { lang: 'fr' | 'en' };
+const t = dict[lang];
+---
+<Base t={t}>
+  <Boot />
+  <Nav t={t} />
+  <main id="contenu">
+    <Hero t={t} />
+    <Shot t={t} />
+    <Demo t={t} />
+    <Files t={t} />
+    <Models t={t} />
+    <Sources t={t} />
+    <Life t={t} />
+    <Code t={t} />
+    <Examples t={t} />
+    <Trust t={t} />
+    <Get t={t} />
+    <End t={t} />
+  </main>
+  <script>import '../scripts/main';</script>
+</Base>

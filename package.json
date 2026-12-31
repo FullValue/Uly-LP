@@ -1,0 +1,16 @@
+{
+  "name": "uly-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/",
+    "check": "astro build && node --test tests/"
+  },
+  "dependencies": {
+    "astro": "^7.5.5"
+  }
+}

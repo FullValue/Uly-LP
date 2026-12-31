@@ -1,0 +1,29 @@
+---
+// Logos des marques, en icônes d'application. Compatibilité seulement : aucun partenariat (voir docs/SPEC.md).
+import openai from '../assets/logos/openai.svg?raw';
+import claude from '../assets/logos/claude.svg?raw';
+import mistral from '../assets/logos/mistral.svg?raw';
+import gemini from '../assets/logos/gemini.svg?raw';
+import venice from '../assets/logos/venice.svg?raw';
+import opencode from '../assets/logos/opencode.svg?raw';
+import apple from '../assets/logos/apple.svg?raw';
+import play from '../assets/logos/play.svg?raw';
+import windows from '../assets/logos/windows.svg?raw';
+import formic from '../assets/logos/formic.webp';
+interface Props { name: string; class?: string; bare?: boolean }
+const { name, class: cls = '', bare } = Astro.props;
+const all: Record<string, string> = { openai, claude, mistral, gemini, venice, opencode, apple, play, windows };
+const svg = all[name]?.replace(/<title>.*?<\/title>/, '').replace(/ (height|width)="1em"/g, '').replace(/ style="[^"]*"/, '').replace('<svg', '<svg aria-hidden="true"');
+---
+<span class:list={['logo', `l-${name}`, bare && 'bare', cls]}>{svg ? <Fragment set:html={svg} /> : <img src={formic.src} width="96" height="96" alt="" />}</span>
+<style>
+  .logo{--s:56px;display:grid;place-items:center;flex:none;width:var(--s);height:var(--s);border-radius:calc(var(--s)*.235);background:#fff;color:#000;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.10),inset 0 1px 1px rgba(255,255,255,.9),0 1px 2px rgba(0,30,90,.08),0 8px 18px -8px rgba(0,40,120,.28)}
+  .logo :global(svg),.logo img{width:58%;height:58%;object-fit:contain}
+  .logo img{image-rendering:pixelated;width:74%;height:74%}
+  .l-openai{background:linear-gradient(180deg,#2a2a2c,#000);color:#fff;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 8px 18px -8px rgba(0,0,0,.45)}
+  .l-claude{background:linear-gradient(180deg,#e58a68,#cf6a45);box-shadow:inset 0 .5px 0 rgba(255,255,255,.55),0 8px 18px -8px rgba(170,70,30,.55)}
+  .l-claude :global(path){fill:#fff}
+  .l-opencode{background:linear-gradient(180deg,#2a2a2c,#000);color:#fff;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 8px 18px -8px rgba(0,0,0,.45)}
+  .l-venice{background:linear-gradient(180deg,#fff,#f0ede6)}
+  .bare{width:var(--s);height:var(--s);background:none;box-shadow:none;border-radius:0}.bare :global(svg){width:100%;height:100%}.bare.l-openai,.bare.l-opencode{color:#000}
+</style>

@@ -1,0 +1,54 @@
+---
+import type { Dict } from '../i18n';
+const { t } = Astro.props as { t: Dict };
+const fr = t.lang === 'fr';
+---
+<header class="nav" id="haut">
+  <a class="nav-logo glass" id="logo" href="#haut" aria-label={t.nav.home}><canvas width="46" height="46"></canvas></a>
+  <nav class="nav-pill glass" aria-label={t.nav.label} data-refract="46" data-bezel="18" data-blur="3">
+    <ul>{t.nav.links.map(([h, l]) => <li><a href={h}>{l}</a></li>)}<li><a class="dl dot" href="#telecharger">{t.nav.download}</a></li></ul>
+  </nav>
+  <div class="nav-side">
+    <div class="nav-lang glass">
+      <a href="/" lang="fr" hreflang="fr" aria-current={fr ? 'true' : undefined} aria-label="Français">FR</a>
+      <a href="/en/" lang="en" hreflang="en" aria-current={!fr ? 'true' : undefined} aria-label="English">EN</a>
+    </div>
+    <button class="nav-burger glass" aria-expanded="false" aria-controls="menu" aria-label={t.nav.menu}><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu glass" id="menu" hidden>
+  <ul>{t.nav.links.map(([h, l]) => <li><a href={h}>{l}</a></li>)}<li><a class="dl dot" href="#telecharger">{t.nav.download}</a></li></ul>
+</div>
+<style>
+  .nav{position:fixed;z-index:50;top:max(16px,env(safe-area-inset-top));left:0;right:0;display:flex;align-items:center;justify-content:center;gap:14px;padding-inline:var(--pad);pointer-events:none}
+  .nav>*{pointer-events:auto}
+  .nav-logo{width:46px;height:46px;border-radius:50%;flex:none}
+  .nav-logo canvas{width:46px;height:46px;overflow:visible}
+  :global(.is-booting) .nav-logo canvas,:global(.js) .nav-logo:not(:global(.landed)) canvas{opacity:0}
+  .nav .glass{background:linear-gradient(180deg,rgba(255,255,255,.84),rgba(255,255,255,.64))}
+  .nav-pill{border-radius:999px;height:48px;padding:0 8px;display:flex}
+  .nav ul{display:flex;align-items:center}
+  .nav-pill a{display:block;padding:10px 15px;font-size:.9063rem;font-weight:500;letter-spacing:-.01em;text-decoration:none;color:var(--ink);border-radius:999px;transition:color .2s}
+  .nav-pill a:hover,.nav-pill a.here{color:var(--core)}
+  .nav-pill a{position:relative}
+  .nav-pill a::after{content:"";position:absolute;left:50%;bottom:4px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:var(--uly);box-shadow:-6px 0 var(--uly),6px 0 var(--uly);opacity:0;transform:translateY(3px);transition:.3s var(--out)}
+  .nav-pill a.here::after{opacity:1;transform:none}
+  .nav-side{display:flex;align-items:center;gap:10px}
+  .nav-lang{display:flex;border-radius:999px;height:48px;padding:5px}
+  .nav-lang a{display:grid;place-items:center;min-width:38px;border-radius:999px;font-size:.8125rem;font-weight:600;text-decoration:none;color:var(--soft)}
+  .nav-lang a[aria-current]{background:var(--core);color:#fff}
+  .nav-burger{display:none;width:48px;height:48px;border-radius:50%}
+  .nav-burger span{position:absolute;left:15px;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .35s var(--out)}
+  .nav-burger span:first-child{top:19px}.nav-burger span:last-child{top:27px}
+  .nav-burger[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+  .nav-burger[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .menu{position:fixed;z-index:49;left:14px;right:14px;top:calc(max(16px,env(safe-area-inset-top)) + 60px);border-radius:28px;padding:14px 14px 16px;background:rgba(255,255,255,.86);animation:menu .45s var(--out)}
+  .menu[hidden]{display:none}
+  .menu li a{display:block;padding:13px 14px;font-size:1.25rem;font-weight:550;letter-spacing:-.013em;text-decoration:none}
+  .menu li+li{border-top:1px solid var(--line)}
+  .nav-pill .dl,.menu .dl{color:#0a5be6;font-weight:400;letter-spacing:-.025em;-webkit-text-stroke:.024em currentColor}
+  .nav-pill .dl{font-size:1.125rem;line-height:1.28;padding-left:13px}.nav-pill .dl:hover{color:var(--deep)}
+  .menu .dl{font-size:1.5rem}
+  @keyframes menu{from{opacity:0;transform:translateY(-14px) scale(.98)}}
+  @media(max-width:940px){.nav{justify-content:space-between}.nav-pill{display:none}.nav-burger{display:block}}
+</style>

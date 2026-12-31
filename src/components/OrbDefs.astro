@@ -1,0 +1,12 @@
+---
+// Dégradés partagés par toutes les petites orbes. À inclure une fois par page.
+const T = {
+  uly: ['#1178fb', '#2490fc', '#4dbbfb', '#a9f6fb'], green: ['#0fa66d', '#22bd84', '#56dba8', '#b9f7dc'],
+  amber: ['#eea20a', '#f7b827', '#fcd467', '#fff0b8'], red: ['#ee4043', '#f6605f', '#fb9490', '#ffd3cf'],
+  violet: ['#6a46ee', '#8166f7', '#ab98fb', '#dfd6ff'], pink: ['#e2388f', '#ee5fa9', '#f896c8', '#ffd2e8'],
+  orange: ['#ef7512', '#f98f35', '#fdb676', '#ffe0c2'], ice: ['#ffffff', '#f1f8ff', '#cfe8ff', '#8cc9fb'],
+};
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  {Object.entries(T).map(([k, c]) => <radialGradient id={`o-${k}`} cx="50%" cy="54%" r="51%"><stop offset=".1" stop-color={c[0]} /><stop offset=".62" stop-color={c[1]} /><stop offset=".86" stop-color={c[2]} /><stop offset=".96" stop-color={c[3]} /><stop offset="1" stop-color={c[2]} /></radialGradient>)}
+</defs></svg>

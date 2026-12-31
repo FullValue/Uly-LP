@@ -1,0 +1,7 @@
+---
+// Bouton en verre liquide, texte bleu.
+interface Props { label: string; href?: string; quiet?: boolean; small?: boolean; id?: string; external?: boolean }
+const { label, href, quiet, small, id, external } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag class:list={['lq', quiet && 'lq-quiet', small && 'lq-s']} data-refract="34" data-bezel="16" data-blur="4" href={href} type={href ? undefined : 'button'} id={id} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}><span>{label}</span></Tag>

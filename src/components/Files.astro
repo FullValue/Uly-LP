@@ -1,0 +1,52 @@
+---
+import type { Dict } from '../i18n';
+const { t } = Astro.props as { t: Dict };
+const f = t.files, W = [92, 78, 88, 64, 84, 71, 90, 46, 86, 74, 91, 38], L = [...W, ...W.slice(2)];
+---
+<section class="scene files" id="fichiers" data-scene>
+  <div class="stage"><div class="fit in-files">
+    <div class="s1"><h2>{f.title}</h2><p class="lead">{f.body}</p></div>
+    <div class="s2 glass" data-refract="60" data-bezel="24" data-blur="7"><p><b>{f.keepT}.</b> {f.keep}</p><p class="ver"><span>{f.v[0]}</span><svg viewBox="0 0 90 12" width="90" aria-hidden="true"><path d="M3 6H80" stroke="#168bff" stroke-width="3" stroke-linecap="round" stroke-dasharray=".01 9" /><path d="M79 1l6 5-6 5" fill="none" stroke="#168bff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" /></svg><b>{f.v[1]}</b></p></div>
+    <div class="fan">
+      <div class="sheet" style="--i:-1.5"><p class="k">{f.docs[0][0]}</p><p class="n">{f.docs[0][1]}</p>{L.map((w) => <i style={`width:${w}%`}></i>)}</div>
+      <div class="sheet" style="--i:-.5"><p class="k">{f.docs[1][0]}</p><p class="n">{f.docs[1][1]}</p>
+        <div class="grid">{Array.from({ length: 36 }, (_, i) => <i style={i % 4 ? `--w:${38 + ((i * 29) % 46)}%` : '--w:82%'} class:list={[i % 4 === 0 && 'h']}></i>)}</div>
+        <p class="sum"><span>{f.total}</span><b><svg viewBox="0 0 20 20" width="16" aria-hidden="true"><path d="M4 10.500l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" /></svg>{f.ok}</b></p></div>
+      <div class="sheet" style="--i:.5"><p class="k">{f.docs[2][0]}</p><div class="slide"><span class="dot">{f.docs[2][1]}</span></div><div class="mini"><i></i><i></i><i></i></div></div>
+      <div class="sheet" style="--i:1.5"><p class="k">{f.docs[3][0]}</p><p class="n">{f.docs[3][1]}</p><div class="cols"><div>{L.slice(0, 16).map((w) => <i style={`width:${w}%`}></i>)}</div><div><em></em>{L.slice(2, 12).map((w) => <i style={`width:${w}%`}></i>)}</div></div></div>
+    </div>
+  </div></div>
+</section>
+<style>
+  .files .stage{background:linear-gradient(180deg,#fff 12%,#eef6ff 36%,#dcedff 60%,#eef6ff 82%,#fff)}
+  .in-files{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(20px,4svh,44px);padding-bottom:0;
+    --p1:var(--p,1)}
+  .s1{display:grid;justify-items:center;text-align:center;gap:clamp(10px,1.800svh,18px)}
+  .s2{position:absolute;z-index:3;left:50%;bottom:clamp(14px,3.4svh,34px);translate:-50% 0;width:max-content;max-width:calc(100% - var(--pad)*2);display:flex;align-items:center;gap:30px;border-radius:999px;padding:14px 16px 14px 30px;color:#424245}
+  .s2>p:first-child{max-width:33em;line-height:1.35}.s2>p:first-child b{font-weight:600;color:var(--ink)}
+  .ver{display:flex;align-items:center;gap:14px;white-space:nowrap}
+  .ver b{font-weight:600;color:#fff;background:var(--core);border-radius:999px;padding:7px 18px}
+  .fan{position:relative;display:grid;place-items:start center;margin-inline:calc(50% - 50vw);-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 97%);mask-image:linear-gradient(180deg,#000 62%,transparent 97%)}
+  .sheet{--h:min(62svh,37vw);grid-area:1/1;height:var(--h);width:calc(var(--h)*.74);border-radius:calc(var(--h)*.035);background:#fff;padding:calc(var(--h)*.058);display:flex;flex-direction:column;gap:calc(var(--h)*.021);overflow:hidden;
+    box-shadow:0 0 0 .5px rgba(10,50,120,.16),0 50px 80px -40px rgba(10,60,160,.45),0 12px 24px -16px rgba(10,60,160,.25);transform-origin:50% 120%;will-change:transform;
+    transform:translateX(calc(var(--i)*var(--p1)*min(22.500vw,330px))) translateY(calc(var(--i)*var(--i)*var(--p1)*9px + (1 - var(--p1))*12svh)) rotate(calc(var(--i)*(1.500deg + var(--p1)*3deg))) scale(calc(.86 + .14*var(--p1)))}
+  .k{font-weight:600;color:var(--core);font-size:clamp(.8125rem,1.100vw,1rem);letter-spacing:-.012em}
+  .n{font-size:clamp(1.0625rem,1.900vw,1.750rem);font-weight:600;letter-spacing:-.006em;line-height:1.1;margin-bottom:4px}
+  .sheet i{display:block;height:calc(var(--h)*.0145);border-radius:9px;background:#dfeafa;flex:none}
+  .grid{display:grid;grid-template-columns:1.300fr 1fr 1fr 1fr;align-content:start;border-top:1px solid var(--line)}
+  .grid i{position:relative;height:calc(var(--h)*.066);background:none;border-radius:0;border-bottom:1px solid var(--line)}
+  .grid i::after{content:"";position:absolute;right:4px;top:50%;height:6px;margin-top:-3px;width:var(--w);border-radius:9px;background:#dfeafa}
+  .grid i.h::after{left:0;right:auto;background:#a5cffa}
+  .sum{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-weight:600;font-size:clamp(.8125rem,1.050vw,1rem)}
+  .sum b{display:inline-flex;align-items:center;gap:6px;color:#fff;background:var(--core);border-radius:999px;padding:4px 11px;font-weight:600;font-size:.8125rem;transform:scale(clamp(0,calc((var(--p,1) - .72)*5),1))}
+  .slide{flex:0 0 auto;aspect-ratio:16/10.500;border-radius:10px;display:flex;align-items:flex-end;padding:9%;color:#fff;background:radial-gradient(70% 90% at 92% 8%,#a9f6fb 0,#4dbbfb 32%,transparent 70%),linear-gradient(150deg,#0a47bd,#168bff)}
+  .slide .dot{font-size:clamp(.9rem,1.700vw,1.600rem)}
+  .mini{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1;max-height:42%}
+  .mini i{height:auto;border-radius:8px;background:var(--ice-2)}.mini i:first-child{grid-column:1/-1}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cols>div{display:grid;gap:calc(var(--h)*.021);align-content:start}
+  .cols em{height:calc(var(--h)*.2);border-radius:9px;background:linear-gradient(180deg,#cfe6fd,#eaf4ff)}
+  @media(max-width:900px),(max-height:599px),(prefers-reduced-motion:reduce){
+    .in-files{--p1:1;padding-bottom:28px;display:flex;flex-direction:column}.s2{position:relative;left:auto;bottom:auto;translate:none;order:3;width:auto;max-width:none;flex-direction:column;align-items:flex-start;gap:12px;border-radius:26px;padding:18px}}
+  @media(max-width:900px),(max-height:599px),(prefers-reduced-motion:reduce){.fan{margin-inline:0;-webkit-mask-image:none;mask-image:none}}
+  @media(max-width:900px){.fan{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sheet{--h:min(58vw,30svh);grid-area:auto;width:100%;transform:rotate(calc(var(--i)*1.200deg))}.sum b{transform:none}}
+</style>

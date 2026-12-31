@@ -1,0 +1,20 @@
+---
+---
+<div id="boot" aria-hidden="true">
+  <canvas class="boot-grid"></canvas>
+  <canvas class="boot-uly"></canvas>
+  <div class="boot-bar">{Array.from({ length: 12 }, () => <i />)}</div>
+</div>
+<noscript><style>#boot{display:none!important}</style></noscript>
+<style is:global>
+  #boot{display:none;position:fixed;inset:0;z-index:60}
+  .is-booting #boot,#boot.leaving{display:block}
+  #boot::before{content:"";position:absolute;inset:0;background:#fff;transition:opacity .7s .12s ease}
+  #boot.leaving{pointer-events:none}
+  #boot.leaving::before{opacity:0}
+  #boot canvas{position:absolute;inset:0;width:100%;height:100%}
+  .boot-bar{position:absolute;left:50%;top:calc(46% + clamp(108px,24vmin,190px));translate:-50% 0;display:flex;gap:9px;transition:opacity .35s,transform .5s var(--out)}
+  .boot-bar i{width:7px;height:7px;border-radius:50%;background:#cfe4fb;transition:background .25s,transform .4s var(--out)}
+  .boot-bar i.on{background:var(--uly);transform:scale(1.25)}
+  #boot.awake .boot-bar{opacity:0;transform:translateY(10px)}
+</style>
